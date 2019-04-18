@@ -5,7 +5,7 @@ A downtime entry in Nagios can be applied to a host, or a service on a host. A d
 A downtime entry also requires a time frame, a beginning and an end.  A comment is also needed, as is the user creating the downtime entry.  The user running ngctl is used for the user parameter, but all other parameters need to be specified.
 
 ### Specifying the hostname(s)
-There are 4 ways to specify hostnames (methods 1 and 2 can be combined however you like)
+There are 3 ways to specify hostnames (methods 1 and 2 can be combined however you like)
 
 1. Specify a hostname using the -h parameter.  You can specify this multiple time, or specify multiple hostnames by quoting a space delimtered list. eg:
 
@@ -37,15 +37,16 @@ You can't...
 
 `    -h=prodapiserver01 -h=prodwebserver -x=1 -y=10`
 
-`    This is not currently supported as it tries to use a specific hostname as well as a template and range`
+This is not currently supported as it tries to use a specific hostname as well as a template and range
 
 `    -H=redhat-servers -h=prodwebserver -x=1 -y=10`
 
-`    This is not currently supported as it tries to 1use a hostgroup as well as a template and range`
+This is not currently supported as it tries to use a hostgroup as well as a template and range
 
 `    -h=prodwebserver -h=prodapiserver -x=1 -y=10`
 
-`    This is not currently supported as it tries to use more than 1 template`
+This is not currently supported as it tries to use more than 1 template
+
 
 You can...
 
