@@ -9,11 +9,11 @@ There are 4 ways to specify hostnames (methods 1 and 2 can be combined however y
 
 1. Specify a hostname using the -h parameter.  You can specify this multiple time, or specify multiple hostnames by quoting a space delimtered list. eg:
 
-> `-h=prodapiserver01`
->
-> `-h=prodapiserver01 -h=prodapiserver02 -h=prodapiserver03`
->
-> `-h='prodapiserver01 prodapiserver02 prodapiserver03'`
+`    -h=prodapiserver01`
+
+`    -h=prodapiserver01 -h=prodapiserver02 -h=prodapiserver03`
+
+`    -h='prodapiserver01 prodapiserver02 prodapiserver03'`
 
 2. Specify a Nagios hostgroup using the -H parameter.  You can specify this multiple time, or specify multiple hostgroups by quoting a space delimtered list. eg:
     
@@ -31,22 +31,25 @@ There are 4 ways to specify hostnames (methods 1 and 2 can be combined however y
 
 `    -h=prodwebserver -x=1 -y=10 -p=even` generates : `prodwebserver02 prodwebserver04 prodwebserver06 ... prodwebserver10`
 
-\*this assumes the naming convention of servers requires hostname to end in a 2 or more digit number (currently a requirement #todolist)
-
 You can mix -h with -H as many times as you like as long as you aren't trying to use the template/range method. If you're using the template/range method you can only specify each parameter once.
 
 You can't...
-    -h=prodapiserver01 -h=prodwebserver -x=1 -y=10
-    This is not currently supported as it tries to use a specific hostname as well as a template and range
 
-    -H=redhat-servers -h=prodwebserver -x=1 -y=10
-    This is not currently supported as it tries to use a hostgroup as well as a template and range
+`    -h=prodapiserver01 -h=prodwebserver -x=1 -y=10`
 
-    -h=prodwebserver -h=prodapiserver -x=1 -y=10
-    This is not currently supported as it tries to use more than 1 template
+`    This is not currently supported as it tries to use a specific hostname as well as a template and range`
+
+`    -H=redhat-servers -h=prodwebserver -x=1 -y=10`
+
+`    This is not currently supported as it tries to 1use a hostgroup as well as a template and range`
+
+`    -h=prodwebserver -h=prodapiserver -x=1 -y=10`
+
+`    This is not currently supported as it tries to use more than 1 template`
 
 You can...
-    -h='prodapiserver01 prodapiserver02' -H=prod-webservers
+
+`    -h='prodapiserver01 prodapiserver02' -H=prod-webservers`
 
 
 ngctl will remove duplicate hostnames from the list of hostnames, so if you're mixing hostgroups and hostnames only 1 downtime will be created for each host.
